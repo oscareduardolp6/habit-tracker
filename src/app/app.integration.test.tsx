@@ -12,6 +12,14 @@ const seed = { habits: [read, water] };
 const cell = (name: RegExp) => screen.getByRole('button', { name });
 
 describe('lista de hoy', () => {
+  it('muestra los días en orden, con hoy a la derecha', () => {
+    renderApp(seed);
+    const days = screen
+      .getAllByRole('button', { name: /^Leer, / })
+      .map((button) => Number(/ (\d+) de /.exec(button.getAttribute('aria-label')!)![1]));
+    expect(days).toEqual([9, 10, 11, 12, 13]);
+  });
+
   it('un toque en un día reciente cicla sí → no → omitir → vacío', async () => {
     const user = userEvent.setup();
     const { entryRepository } = renderApp(seed);

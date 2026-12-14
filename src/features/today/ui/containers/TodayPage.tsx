@@ -24,8 +24,11 @@ export function TodayPage() {
   const moveHabit = useAppStore((s) => s.moveHabit);
   const [ordering, setOrdering] = useState(false);
 
-  // El más reciente a la izquierda, como Loop.
-  const dates = useMemo(() => Array.from({ length: daysShown }, (_, i) => addDays(today, -i)), [today, daysShown]);
+  // En orden cronológico: hoy queda a la derecha.
+  const dates = useMemo(
+    () => Array.from({ length: daysShown }, (_, i) => addDays(today, i + 1 - daysShown)),
+    [today, daysShown],
+  );
   const rows = useMemo(
     () =>
       habits
